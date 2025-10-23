@@ -1,0 +1,284 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+.site-header {
+    display: flex;
+    z-index: 100;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    padding: 10px 35px;
+    width: 100%;
+    height: 70px;
+    background-color: #fff;
+    box-sizing: border-box;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+   display: block;
+   height: 20px;
+   width: auto;
+}
+
+.logo img:hover {
+    opacity: 0.5;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-list {
+   display: flex;
+   list-style: none;
+   justify-content: flex-end;
+   gap: 18px;
+}
+
+.nav-list a:hover .en,
+.nav-list a:hover .ja {
+    opacity: 0.9;
+}
+
+li a {
+    color: rgb(84, 84, 84);
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    padding: 8px 16px;
+}
+
+.en {
+    font-size: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    display: block;
+    font-weight: bold;
+}
+
+.ja {
+    font-size: 10px;
+    font-family: "游ゴシック";
+    display: block;
+    font-weight: bold;
+}
+
+/* ヘッダーボタン */
+
+.btn-content {
+    width: 125px;
+    height: 20px;
+    padding: 10px 12px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-family: "游ゴシック";
+    background-color: #f79214;
+    color: #fff;
+    border: none;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-content:hover {
+    background-color: rgba(255, 165, 0, 0.5);
+}
+
+@media (max-width: 1080px) {
+    .nav-list {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        gap: 10px;
+        background: #fff;
+        top: 60px;
+        right: 0;
+        width: 20px;
+        border: 1px solid #ccc;
+        padding: 10px;
+    }
+
+    .logo img {
+        width: 150px;
+        height: 15px;
+    }
+
+    .btn-content {
+        display: none;
+    }
+
+    .nav-humburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 25px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    .nav-humburger span {
+        display: block;
+        height: 2px;
+        background-color: #888888;
+        border-radius: 2px;
+    }
+}
+
+.main-visual {
+    position: relative;
+    width: 100%;
+    height: 700px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+/* ５つの画像をメインビジュアルに配置 */
+.main-visual .img {
+    position: absolute;
+    object-fit: contain;
+    z-index: 1;
+}
+
+.top-left {
+    top: 0;
+    left: -15%;
+    width: 500px;
+}
+
+.bottom-left {
+    bottom: 15%;
+    left: -5%;
+    width: 525px;
+}
+
+.top-right {
+    top: -10%;
+    right: 0;
+    width:800px;
+}
+
+.bottom-right {
+    bottom: 0;
+    right: -10%;
+    width: 500px;
+}
+
+.center {
+    bottom: 55%;
+    right: 43%;
+    width: 200px;
+}
+
+/* SP用のメインビジュアル（PCサイズでは非表示） */
+.main{
+    display: none;
+}
+
+/* 説明文、ボタン、注釈 */
+.text-area {
+    position: absolute;
+    bottom:22%;
+    right: 52%;
+    z-index: 2;
+    color: #333333;
+}
+
+.text-area h1 {
+  font-size: 40px;
+  font-family: Arial, Helvetica, sans-serif;
+  width: 87%;
+  height: auto;
+  bottom: 20%;
+  right: 53%;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.text-area button {
+    width: 95%;
+    height: 65px;
+    bottom: 30%;
+    right: 53%;
+    background-color: #f79214;
+    border: none;
+    color: #fff;
+    border-radius: 45px;
+    font-size: 16px;
+    font-family: "游ゴシック";
+    cursor: pointer;
+}
+
+.text-area button:hover {
+    background-color: rgba(255, 165, 0, 0.5);
+}
+
+.text-area .note {
+    font-size: 12px;
+    font-family: "游ゴシック";
+    line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+    .top-left {
+        display: none;
+    }
+
+    .bottom-left {
+        display: none;
+    }
+
+    .top-right {
+        display: none;
+    }
+
+    .bottom-right {
+        display: none;
+    }
+
+    .main {
+        display: block; 
+        position: relative;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    .center {
+        position: relative;
+        width: 100px;
+        bottom: 42%;
+        left: 50%;
+        z-index: 1;
+    }
+
+    .text-area {
+        position: static;
+        width: 100%;
+        padding: 310px 22px;
+    }
+
+    .text-area h1 {
+        font-size: 21px;
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.7;
+        text-align: left;
+    }
+
+    .text-area button {
+        width: 90%;
+        height: 57px;
+        font-size: 15px;
+    }
+
+    .text-area .note {
+        width: 94%;
+        font-size: 12px;
+    }
+}
